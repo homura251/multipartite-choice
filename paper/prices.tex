@@ -1,0 +1,86 @@
+\section{One price vector for different part sizes}\label{sec:lines}
+All lists in this section have size $q$. Prices are nonnegative
+and sum to $q$ over the shared palette. For any group of rows $P$,
+let $\tau(P)$ denote its minimum cover price. Put $\gamma=0.0001$.
+
+\begin{lemma}\label{lem:lines}
+Given a family of parts of sizes at most $100$ and
+$m\in\{3,4,5,6\}$, there is one slope $\lambda$ in the table below
+such that for every part $P$ of size $s$,
+\begin{equation}\label{eq:line}
+ \tau(P)\le g_m+\lambda(s-m)-\gamma\,\ind_{\{s\ne m\}}.
+\end{equation}
+\[
+\begin{array}{ccl}
+m & \lambda & \text{condition}\\ \hline
+3 & 1/6-1/3000 & \text{all four-row parts have price at most }1.49\\
+3 & 1/6+1/3000 & \text{otherwise}\\
+4 & 1/8 & \text{always}\\
+5 & 0.08 & \text{always}\\
+6 & 0.075 & \text{all five-row parts have price at most }1.591\\
+6 & 0.066 & \text{otherwise}
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Substituting Lemma~\ref{lem:local} for $1\le s\le11$, and using the
+conditions in the first and fifth rows of the table, leaves only the
+two cases treated below. For $s\ge12$ all lines dominate
+$5/3+0.066(s-6)$ before subtraction of $\gamma$, and the bounds
+for $s=12,\ldots,16$ have the required margin as well.
+
+\paragraph{A four-row part of price above $1.49$.}
+By Lemma~\ref{lem:pin} its union has size greater than $1.32q$ and all
+its colours cost at least $(5/2)1.49-3=0.725$. If a singleton had
+price above $0.99$, its $q$ colours and the more than $0.32q$ other
+colours in this union would cost more than $q$. Thus all singletons
+satisfy the second line of the table.
+
+\paragraph{A five-row part of price above $1.591$.}
+Write $U$ for its union and $t=|U|/q$. By Lemma~\ref{lem:pin},
+\begin{equation}\label{eq:five}
+ 1.247<t\le1.30,\qquad w_j\ge 3(1.591)-4=0.773\quad(j\in U).
+\end{equation}
+Indeed $f\le(1.6-1.591)/(1.591\cdot0.6)$, and the upper bound on
+$t$ follows from the price lower bound. Moreover
+$\sum_{j\notin U}w_j<q/160$ since the five-row price is at most
+$1.6\sum_{j\in U} w_j/q$.
+
+For $7\le s\le11$, suppose that a part $P$ costs more than
+$b_s=5/3+0.066(s-6)-\gamma$. A colour occurring on $a\ge1$ of
+its rows costs more than $b_s-g_{s-a}\ge a/25$, by buying it and
+covering the other rows separately. The last inequality follows
+by substitution for $1\le a\le s$. Write $o_i=|L(i)\setminus U|/q$
+for the $s$ rows of $P$. Counting occurrences outside $U$ gives
+$\sum_i o_i\le25/160<0.16$.
+
+Sample two colours independently and uniformly from $U$, with replacement.
+By a union bound the probability that some row of $P$ is missed is at most
+\[
+ \sum_{i=1}^s\left(\frac{t-1+o_i}{t}\right)^2
+ \le 11(3/13)^2+
+ \frac{0.6\cdot0.16+0.16^2}{1.247^2}<\frac23 .
+\]
+Their total price $Z$, counting repetitions, is at least $1.546$
+and has mean at most $2/1.247$. Applying the success probability
+to the nonnegative excess $Z-1.546$ gives
+\[
+ \Exp[Z\mid\text{both colours together cover }P]
+ \le 1.546+3(2/1.247-1.546)<1.73<b_s.
+\]
+This produces a cover below the assumed minimum.
+\end{proof}
+
+\paragraph{Long parts.}
+For the price argument only, split each part of size $s>100$ into
+groups of $100$ and one nonempty remainder if needed.
+Each group of $100$ costs at most $H_{100}=\sum_{i=1}^{100}1/i$.
+Indeed with $u$ rows left the fractional cover of cost at most one
+guarantees a colour covering $a>0$ of them at cost at most $a/u$,
+which is at most $H_u-H_{u-a}$ with $H_0=0$.
+Since $H_{100}<100\cdot0.066-\gamma$, summing \eqref{eq:line}
+for the remainder and this estimate for the full groups gives
+the right side of \eqref{eq:line} for the original part, using
+$g_m-m\lambda>0$ if there is no remainder. The same slope is used
+for the whole family of groups.

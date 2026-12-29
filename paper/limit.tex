@@ -1,0 +1,69 @@
+\section{A limit for every fixed part size}\label{sec:limit}
+
+The price argument also gives a finite characterization beyond the
+part sizes used above. Let $\Gamma_s$ be the largest integrality gap of
+weighted set cover on $s$ elements, allowing arbitrary nonnegative
+costs and requiring positive fractional optimum. The fractional
+relaxation here requires coverage \emph{at least} one.
+
+\begin{proposition}\label{prop:limit}
+For every fixed $s\ge1$, $\Gamma_s$ is a computable rational number and
+\[
+          \lim_{k\to\infty}\frac{\ch(K_{s*k})}{k}=\Gamma_s .
+\]
+In particular $\Gamma_1=\Gamma_2=1$ and $\Gamma_s=2(s-1)/s$
+for $3\le s\le6$.
+\end{proposition}
+
+\begin{proof}
+Duplicate sets may be replaced by their cheapest copy. Use all nonempty
+subsets of $[s]$ as columns. Normalize the minimum integral price to
+one and assign missing columns price one. Cap all prices at one.
+No cover can now cost less than one and the fractional optimum can
+only decrease. Conversely this enlarged class is already a class of
+set cover instances. Thus $1/\Gamma_s$ is the minimum of
+$\sum_jx_jw_j$ over the following two rational polytopes.
+\[
+ \begin{split}
+ 0\le x_j\le1,\qquad &\sum_{j:\,i\in A_j}x_j\ge1\quad (i\in[s]),\\
+ 0\le w_j\le1,\qquad &\sum_{j\in I}w_j\ge1\quad (I\text{ a cover}).
+ \end{split}
+\]
+A minimizing pair of vertices exists by linearity in each variable
+separately. The minimum is positive, since the positive support of $x$
+is a cover. This proves rationality and finite computability.
+
+For a minimizing pair, put $a=\lceil k\Gamma_s\rceil-1$. Make
+$\lfloor a x_j\rfloor$ colours of type $A_j$ and price $w_j$, identically
+on every part. Each row sees at least $a-2^{s-1}$ colours.
+The total price is at most $a/\Gamma_s<k$, but the disjoint covers
+needed by the $k$ parts cost at least $k$. This proves the lower limit.
+
+Conversely, fix $\delta>0$ and use lists of size
+$\lceil(\Gamma_s+\delta)k\rceil$. Apply the proof of
+Lemma~\ref{lem:separate} with group size $s$, $h=\lceil\sqrt{k}\rceil$,
+$q=\lceil(\Gamma_s+\delta)k\rceil-2^s h$ and fixed
+$0<\eps<\delta/(\Gamma_s+\delta)$. There are $O_{s,\delta}(k^2)$
+colours, so the same probability bound tends to zero after the union
+bound. Failure of colouring gives prices with sum $q$ for which
+the sum of the $k$ cover prices exceeds $(1-\eps)q>k\Gamma_s$
+for large $k$. But the coefficient $1/q$ on each available colour
+is a fractional cover of price at most one on every part. This
+contradicts the definition of $\Gamma_s$.
+
+Finally the upper bounds in Lemma~\ref{lem:local} also apply to
+fractional covers with excess coverage. For each row in turn remove
+its excess incidence by splitting a column into two with the same price
+and deleting the row from the required fraction. Drop any empty
+columns. Fractional cost has not increased, and an integral cover
+still gives a cover of the original instance of no greater cost.
+For $3\le s\le6$ the $s$ co-singletons with unit prices give ratio
+$2(s-1)/s$, by counting incidences. This proves the stated values.
+\end{proof}
+
+\paragraph{Scope.}
+The finite numerical estimates are included in the proof and can also
+be checked with the accompanying rational-arithmetic scripts. The scripts
+are not a formal verification of the entire argument. We do not obtain
+the all-$k$ formula for $m=5,6$ or decide Noel's equal-part conjecture
+for general $m$.

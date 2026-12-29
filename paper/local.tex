@@ -1,0 +1,144 @@
+\section{A local weighted cover bound}\label{sec:local}
+
+We view the vertices of a part as rows and each colour as a column
+containing the rows on which it is available. For now take any finite
+collection of nonempty columns $A_j\subseteq [s]=\{1,\dots,s\}$, allowing
+repetitions. A \emph{cover} is a set of indices whose columns have union
+$[s]$. With nonnegative prices $w_j$, let $\tau$ be the minimum price
+of a cover. An \emph{exact fractional cover} is a vector
+\[
+ x\ge0,\qquad \sum_{j:\,i\in A_j} x_j=1\quad(i\in[s]).
+\]
+We compare $\tau$ to $W(x)=\sum_j x_jw_j$. A vertex of this polytope
+has at most $s$ positive coordinates, since a linear dependence of the
+positive columns would allow a small perturbation in both directions.
+The polytope is bounded as $x_j\le1$.
+A \emph{co-singleton} is a column that omits just one row.
+Call a vertex \emph{standard} if it uses one copy of each of the $s$
+co-singletons with coefficient $1/(s-1)$.
+
+\begin{lemma}\label{lem:local}
+For every exact fractional cover, $\tau\le g_s W(x)$ with the constants
+below. All decimals in this paper denote exact rationals.
+\[
+\begin{array}{c|rrrrrrrr}
+ s&1&2&3&4&5&6&7&8\\ \hline
+ g_s&1&1&4/3&3/2&8/5&5/3&1.734&1.814\\
+ s&9&10&11&12&13&14&15&16\\ \hline
+ g_s&1.890&1.951&2.002&2.052&2.100&2.140&2.180&2.220
+\end{array}
+\]
+For $3\le s\le6$ and a nonstandard vertex $x$ the bound holds with
+$g_s-\rho_s$ in place of $g_s$, where
+$\rho_3=\rho_4=\rho_5=0.01$ and $\rho_6=0.001$.
+For $s\ge17$ one may take
+\[
+ g_s=5/3+0.066(s-6)-0.0001.
+\]
+Set $g_0=0$ for an empty set of rows.
+\end{lemma}
+
+\begin{proof}
+It suffices to prove the bounds at vertices and then take convex
+combinations. For $s=1,2$, a vertex uses either the full column or
+a partition into singletons. For general $s$, a vertex with the full
+column in its support uses that column alone. This follows by subtracting
+its coefficient and rescaling the remaining solution if the coefficient
+is less than one. At a standard vertex, the two cheapest positive-support
+columns cover the rows and cost at most $2(s-1)W(x)/s$. A vertex using
+only co-singletons is necessarily standard, since the total weight of the
+columns missing any given row equals $\sum_jx_j-1$ and duplicate columns
+are dependent.
+
+We give a one-step induction for the remaining vertices. Use only indices
+with $x_j>0$, put $a_j=|A_j|$, $r_j=s-a_j$, and suppose the proposed bound
+is $b>g_{r_j}$ for each $j$. Buying column $j$ first and restricting the
+other columns to the remaining $r_j$ rows gives
+\begin{equation}\label{eq:buy}
+ \tau\le w_j+g_{r_j}\bigl(W(x)-x_j w_j\bigr).
+\end{equation}
+Indeed they still give an exact fractional cover after empty columns
+are dropped. If $W(x)=0$, the support is a free cover. Otherwise scale
+prices so $W(x)=1$. Assuming $\tau>b$ forces $1-g_{r_j}x_j>0$ and
+\begin{equation}\label{eq:test}
+ 1=\sum_j x_jw_j >
+ \sum_j \frac{x_j(b-g_{r_j})}{1-g_{r_j}x_j}.
+\end{equation}
+For $C>1$ and $D_r\ge0$, the comparison
+\begin{equation}\label{eq:root}
+ \sqrt{C(s-r)}\le\sqrt{s(b-g_r)}+\sqrt{D_rg_r}
+\end{equation}
+implies, for $0<x<1/g_r$,
+\[
+ \frac{x(b-g_r)}{1-g_rx}\ \ge\
+ \frac{C(s-r)x-D_r}{s}.
+\]
+To see this, square \eqref{eq:root} and use Cauchy--Schwarz with
+weights $1-g_rx$ and $g_rx$. If $\sum_jD_{r_j}\le s(C-1)$,
+the sum on the right in \eqref{eq:test} is at least one, since
+$\sum_j a_j x_j=s$. This is the desired contradiction.
+
+For $3\le s\le6$, take $b=g_s-\rho_s$ and $C=(s-1)/(s-2)$.
+The table gives upper allowances satisfying \eqref{eq:root}.
+At most $s-1$ support columns are co-singletons, so the budget suffices.
+\[
+\begin{array}{c|rr|rr}
+ s&D_1&D_{r\ge2}&(s-1)D_1+D_{r\ge2}&s(C-1)\\\hline
+ 3&1.04&0.20&2.28&3\\
+ 4&0.53&0.15&1.74&2\\
+ 5&0.36&0.20&1.64&5/3\\
+ 6&0.252&0.23&1.49&3/2
+\end{array}
+\]
+For $7\le s\le16$, use $b=g_s$ and $D_r=C-1$ for all $r$.
+The values of $C$ in increasing order of $s$ are
+\[
+ 1.395,\ 1.544,\ 1.43,\ 1.33,\ 1.314,\ 1.296,\ 1.25,\ 1.22,\ 1.305,\ 1.37.
+\]
+All comparisons \eqref{eq:root} are finite rational checks.
+Writing their three radicands as $u,v,z$, check $u\le v+z$ or
+$(u-v-z)^2\le4vz$. The script \texttt{verification/cover\_bounds.py}
+performs these checks for every $1\le r<s$.
+
+Finally, for $s\ge17$ there is some column with $w_j\le a_j/s$
+by the two weighted sums above. Use \eqref{eq:buy} to bound $\tau$
+by $1-r_j/s+g_{r_j}$. For $12\le r_j<s$ use
+$g_{r_j}\le5/3+0.066(r_j-6)-0.0001$ and $1/s<0.066$.
+For $0\le r_j\le11$ the bound is checked at $s=17$ and persists,
+since the derivative of $1-r_j/s$ is at most $11/17^2<0.066$.
+\end{proof}
+
+\paragraph{Consequence for a common price vector.}
+Suppose that each row has exactly $q$ colours and all colour prices
+are nonnegative, with sum $q$ over the entire palette $\col$.
+Let $U$ denote the union of the $s$ lists. The vector $x_j=1/q$
+on $U$ is an exact fractional cover of price at most one.
+Thus $\tau\le g_s$. More is true when the bound is almost reached.
+
+\begin{lemma}\label{lem:pin}
+If $3\le s\le6$ and $\tau>g_s-\rho_s$, then every co-singleton occurs.
+With $f$ the number of full columns divided by $q$,
+\[
+ f\le\frac{g_s-\tau}{\tau(g_s-1)},\qquad
+ |U|\ge\frac{(s-f) q}{s-1},\qquad
+ w_j\ \ge\ \frac{s+1}{2}\tau-(s-1)\quad (j\in U).
+\]
+\end{lemma}
+\begin{proof}
+Decompose $x$ into vertices. Every nonstandard vertex has
+price strictly greater than one by Lemma~\ref{lem:local}.
+Consequently there is a standard vertex of price at most one.
+For each $i$, take a cheapest co-singleton missing $i$, of price $y_i$.
+Then $\sum_i y_i\le s-1$, and $y_i+y_l\ge\tau$ whenever $i\ne l$.
+Summing the pair inequalities among the $s-1$ indices other than $i$
+gives $y_i\le s-1-(s-1)\tau/2$.
+If $j$ contains row $i$, it completes this co-singleton to a cover,
+so $w_j\ge\tau-y_i$.
+
+Each full column costs at least $\tau$. The remaining columns have
+total fractional coverage $1-f$ on every row. By rescaling and applying
+Lemma~\ref{lem:local}, their contribution to $W(x)$ is at least
+$(1-f)\tau/g_s$ (also true when $f=1$).
+Thus $1\ge f\tau+(1-f)\tau/g_s$. Finally,
+$sq\le(s-1)|U|+fq$ by counting incidences.
+\end{proof}

@@ -1,0 +1,69 @@
+\section{Lower bounds from parallel classes}\label{sec:lower}
+
+For the standard lower bound~\cite[Construction 1.4]{nwwz}, split
+$2k-1$ colours as evenly as possible into $m$ groups. On each part of
+$K_{m*k}$ use the $m$ complements of these groups as lists. Each part needs
+at least two colours and the minimum list size is $B_m(k,0)-1$.
+This proves the lower bound of Corollary~\ref{cor:plateau}, by adding
+isolated vertices if necessary. Theorem~\ref{th:upper} gives its upper bound.
+
+The key change is to make one part require \emph{three} colours while
+keeping the same proportion of available colours. We give the construction
+with several such parts.
+
+\begin{proposition}\label{prop:plane}
+Suppose $m\in\{3,4,5\}$, $1\le r\le k$, and put $p=2k+r-1$.
+A complete $k$-partite graph with $k-r$ parts of size $m$ and $r$ parts
+of size $m(m+1)$ has order $mk+m^2r$ and choice number at least
+\[
+ p-m\ceil{p/m^2}+1\ \ge\ B_m(k,r)-(m-1).
+\]
+When $m^2\mid p$, the first bound is $B_m(k,r)$.
+\end{proposition}
+
+\begin{proof}
+Work over the field $\F_m$ (for $m=4$, take
+$\F_2[z]/(z^2+z+1)$). Index $m^2$ groups of colours by the points of
+$\F_m^2$, splitting $p$ colours as evenly as possible. Each line $D$
+defines a list consisting of all colours except those indexed by points
+on $D$. The lines are
+\[
+ x=b,\qquad y=ax+b\qquad(a,b\in\F_m).
+\]
+Each contains $m$ points. Every list therefore has at least
+$p-m\lceil p/m^2\rceil$ colours.
+
+A small part uses the $m$ vertical lines, so no colour occurs at every
+vertex. A large part uses all $m(m+1)$ lines. Any two colours are
+simultaneously missing at some vertex, since their points lie on a line.
+This also holds for two colours indexed by the same point. Thus the
+parts need at least $2(k-r)+3r=p+1$ distinct colours altogether.
+The rounding estimate follows from
+$m\lceil p/m^2\rceil-\lceil p/m\rceil\le m-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:counter} assuming Theorem~\ref{th:upper}]
+Set $m=5$, $r=1$. Now $p=2k$ is divisible by $25$.
+Proposition~\ref{prop:plane} gives uncolourable lists of size $8k/5$,
+and Theorem~\ref{th:upper} gives the matching upper bound $8k/5+1$.
+A graph with independence number at most $29$ has no colour class
+larger than $29$, so the second assertion of Theorem~\ref{th:upper}
+gives at most $8k/5$. The construction has independence number $30$.
+\end{proof}
+
+\paragraph{Size of the separation.}
+For $m=3,4,5$, throughout $mk\le n\le(m+10^{-24})k$,
+write $r=r_m(n,k)$. The two bounds give
+\[
+ B_m(k,r)-(m-1)\le F(n,k)\le B_m(k,r),
+\]
+with equality on the right when $r=0$ or $m^2\mid 2k+r-1$.
+For the lower bound, pad the construction to $n$ vertices.
+In particular, for any fixed $0<\delta\le10^{-24}$ and
+$n=mk+\lfloor\delta k\rfloor$ the difference between $F(n,k)$ and
+the best choice number subject to $\alpha(G)\le m(m+1)-1$ is at least
+\[
+ \frac{m-1}{m^3}\delta k-O_m(1).
+\]
+For large $k$, the proposed extremal graphs in Noel's refinement have
+largest part $m+1$, well within that restriction.

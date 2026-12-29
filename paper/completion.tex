@@ -1,0 +1,111 @@
+\section{Completing the colouring}\label{sec:finish}
+
+We return to the unsplit parts and to the lists of size $\ell$.
+The sublists from the price argument will only be used to certify that
+certain colours are available.
+
+\begin{lemma}\label{lem:pair}
+Let $3\le m\le6$ and let each of $s$ lists omit at most a
+$1/m+10^{-5}$ fraction of a nonempty finite palette. They have a cover
+of size at most
+\[
+ t_m(s)=2+\floor{\frac{s-m}{m^2}}\qquad (s\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\alpha=10^{-5}$ and $u=1/m+\alpha$. If $s<m$, then $su<1$
+and there is a common colour.
+For $m\le s<m(m+1)$, suppose no two colours cover all rows.
+For each colour $c$ let $E_c$ be the set of rows missing it.
+All $E_c$ intersect pairwise, including a set with itself.
+For a uniform random colour $d$,
+\[
+ 1\le\Exp|E_c\cap E_d|\le u|E_c|.
+\]
+Thus every $|E_c|\ge m$. If $|E_c|=m$, the probability that $E_d$
+contains any fixed pair of rows of $E_c$ is at most $m\alpha$,
+since the intersection is always nonempty and has mean at most
+$1+m\alpha$. Choose one pair for each such $c$. For each pair used,
+all colours choosing it form a fraction at most $m\alpha$.
+Consequently the fraction $f$ of colours of degree $m$ satisfies
+\[
+  f\le \binom{s}{2}m\alpha,\qquad
+  f\ge m+1-su\ge 1/m-s\alpha .
+\]
+The second inequality counts incidences. These inequalities contradict
+one another already using $s\le41$, $m\le6$.
+
+Otherwise $t=t_m(s)\ge3$ and $s<(t-1)m^2+m$. Sampling $t$ independent
+colours misses some row with probability at most
+$su^t<((t-1)m^2+m)u^t<1$. The last bound holds at $t=3$ for each
+$m$ and decreases thereafter since $u<1/2$.
+\end{proof}
+
+\paragraph{Reserving colours outside $X$.}
+Every regular part has at least $2k+r$ different colours in its
+$\ell$-lists because no colour appears more than $m-1$ times and
+$m\ell/(m-1)>2k+r-1$. Put
+\[
+ z=\max\{0,2k+r-|X|\}\le 5\cdot10^{-6}k .
+\]
+Choose $z$ regular parts. Each has at least $z$ colours outside $X$,
+so give them distinct such colours greedily. Within each chosen part,
+choose one row seeing its assigned colour. Use a fresh colour in
+$D_P\cap X$ that misses just this row on the sublists to cover the others.
+There are at least $(2/m-4\cdot10^{-6})k$ choices before excluding
+previously used partners. There remain at least $2(k-z)+r$ unused
+colours of $X$.
+
+\paragraph{Paying for exceptional parts.}
+Let $b$ be their number. Process these parts one at a time. On a part,
+as long as an uncovered row has an unused colour outside $X$, colour it
+with such a colour. At every stage fewer than $2z+10^{-9}k$ colours
+have been spent before finishing the exceptional parts, since the latter
+have fewer than $10^{-9}k$ vertices and redundant colours can be omitted.
+On each remaining uncovered row the unused colours are all in $X$ and
+number at least $\ell-2z-10^{-9}k$. By \eqref{eq:scales} and
+\eqref{eq:pool},
+\[
+ \frac{\ell-2z-10^{-9}k}{|X|}\ge 1-\frac1m-10^{-5}.
+\]
+Lemma~\ref{lem:pair} covers the remaining rows of a part of original
+size $s$ with at most $t_m(s)$ unused colours of $X$.
+
+In the order bound, the total of these allowances is at most
+\[
+ 2b+\floor{\frac{\sum_{P\ {\rm exceptional}}(|P|-m)}{m^2}}
+ =2b+\floor{\frac{N-mk}{m^2}}\le 2b+r .
+\]
+In the bounded-class assertion each allowance is at most two, also
+giving $2b+r$ since $r=0$. Thus, for the remaining $l=k-z-b$ regular
+parts, choose any $2l$ unused colours of $X$ and denote this set by $Y$.
+
+\paragraph{Two exchanges.}
+For a remaining part $P$ call a colour eligible if it belongs to $D_P$.
+Every $c\in Y$ is eligible in at least $0.98l$ remaining parts.
+Every part has more than $1.99l$ eligible colours in $Y$,
+and each single co-singleton type has size less than $0.68l$.
+These bounds follow from the definition of $X$, the estimates on $D_P$,
+and $l\ge0.999k$.
+
+Distribute $Y$ bijectively over two slots in each part. First maximize
+the number of eligible placements. If $a$ in $P$ is ineligible,
+there is a part $Q$ where $a$ is eligible and some occupant is eligible
+in $P$, since the eligible destinations of $a$ hold at least $1.96l$
+colours. Swapping the two gains an eligible placement. Thus every
+placement is eligible.
+
+Subject to this, minimize the number of parts whose two occupants
+have the same type. If $P$ is one, name its colours $a,b'$.
+More than $1.31l$ colours are eligible in $P$ with type different from
+that of $b'$. Discard those in parts where $a$ is ineligible, losing
+at most $0.04l$. More than $l$ colours remain, so some other part $Q$
+holds two of them. Exchange $a$ with one of the two. If $Q$ had
+different types, leave in $Q$ an occupant of type different from that
+of $a$ there. If it had equal types, either choice works. This repairs
+$P$ without creating any new equal-type part, a contradiction.
+
+Different co-singletons together cover the part. This gives the
+colouring excluded at the start of Section~\ref{sec:dual}, completing
+the proof of Theorem~\ref{th:upper}.\hfill$\square$

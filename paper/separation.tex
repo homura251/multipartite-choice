@@ -1,0 +1,143 @@
+\section{Prices forced by an uncolourable assignment}\label{sec:dual}
+We now prove Theorem~\ref{th:upper}. The next argument converts the
+failure of an integral colouring into a single price vector. Keeping
+a small reserve for each possible column is what permits independent
+choices in different parts.
+
+\subsection{Reduction and scales}
+Write $K$ for the original number of parts. Complete the edges across
+the classes of the specified colouring, or any optimal colouring for
+the first assertion. Set $r=r_m(n,K)$ in the first assertion and
+$r=0$ in the second. Suppose lists of size $B_m(K,r)$ do not suffice.
+Whenever a part of size $m$ has a common colour, use it on that part,
+remove the part and delete the colour from every remaining list.
+The remaining instance is still uncolourable.
+
+Let $k$ be the number of parts left, of total size $N$. We have
+$N\le mk+10^{-24}K$. If $k<K/100$ then each remaining list has size
+at least $B_m(K,r)-(K-k)\ge K/3+k-1>N$, allowing distinct colours.
+Consequently $k\ge K/100\ge10^{108}$. Since $B_m(k,r)$ increases by
+at least one per unit increase of $k$, we can trim all remaining lists
+to $\ell=B_m(k,r)$. No remaining part of size $m$ has a common colour.
+With $\eps=10^{-22}$ we have
+\begin{equation}\label{eq:scales}
+ N\le(m+\eps)k,\qquad 0\le r\le\eps k,\qquad
+ g_m k-1\le \ell\le(g_m+\eps)k.
+\end{equation}
+For the original assertion about order, $N-mk=n-mK$ is unchanged.
+For the assertion with bounded classes, the class size cap is unchanged.
+
+Split long parts temporarily as above. There are at most $7k$ groups
+and at most $14k^2$ colours. Put
+\[
+ h=\ceil{10^{-54}k},\qquad q=\ell-\ceil{\eps k}.
+\]
+Thus $2^{100}h\le\lceil\eps k\rceil$ and
+$q\ge (g_m-2\eps)k$. Within a group, the \emph{type} of a colour
+is the subset of rows it occurs on in the trimmed lists of size $\ell$.
+
+\subsection{Distributing one unit of demand}
+An option for a group selects distinct nonempty types covering its rows.
+For each selected type it specifies $h$ available colours of that type,
+called a pool, and puts demand $1/h$ on each of them. The option is the
+resulting vector, together with these data. Its entries are at most
+$1/h$ because the types in a group are disjoint as sets of colours.
+Options exist since deleting types with fewer than $h$ colours loses at
+most $2^{100}h$ colours per row.
+
+\begin{lemma}\label{lem:separate}
+Under the uncolourability assumption there are nonnegative prices of
+sum $q$ and sublists of size $q$ such that, for the groups $P$,
+\[
+             \sum_P\tau(P)>(1-\eps)q .
+\]
+Here $\tau(P)$ uses the sublists and the same prices for every group.
+\end{lemma}
+
+\begin{proof}
+Take the sum of the convex hulls of the option vectors, one hull
+per group. If this sum contained a vector with all entries at most
+$1-\eps$, realize it as the expected load from independent random options.
+For a fixed colour multiply the random contributions by $h$. These
+are independent indicators with total mean at most $h(1-\eps)$.
+The probability that their sum exceeds $h$ is at most
+\[
+ \exp\bigl(h(1-\eps)(e^\eps-1)-h\eps\bigr)
+ \le \exp(-h\eps^2/3).
+\]
+The first inequality is exponential Markov applied to the sum, using
+$1+u\le e^u$, and the second follows from
+$e^\eps-1\le\eps+2\eps^2/3$. Since
+$h\eps^2\ge10^{-98}k$ and $k\ge10^{108}$,
+$14k^2\exp(-h\eps^2/3)<1$. The inequality already holds at
+$10^{108}$ and the upper bound with $10^{-98}k$ decreases thereafter.
+
+Hence some selection has demand at most one at every colour.
+Every subfamily of pools sends one unit per pool into its union, which
+must therefore have at least as many colours as pools. Hall's theorem
+gives distinct representatives. Assigning one representative per pool
+colours all rows because the selected types cover them. No colour
+is reused across groups, a contradiction.
+
+The compact convex sum is thus disjoint from the closed set of vectors
+with all coordinates at most $1-\eps$. Strict separation gives a
+nonzero linear functional whose minimum on the former exceeds its
+supremum on the latter. Its coordinates are nonnegative since the
+latter set is unbounded downwards. Normalize the coordinates $w_j$
+to sum to $q$. The sum of the minimum option prices is greater than
+$(1-\eps)q$.
+
+For each group, discard the $h$ cheapest colours of every type, or all
+if there are fewer. Trim the surviving lists arbitrarily to size $q$.
+Any cover of these sublists gives an option of no greater price.
+Take one used colour per \emph{original} type and replace it by unit
+demand spread over the $h$ cheapest colours discarded from that type.
+The rows covered only increase. Thus the sublist cover price is at
+least the minimum option price in each group, proving the claim.
+\end{proof}
+
+\subsection{A common palette for most parts}
+Use Lemma~\ref{lem:lines} and the long-part estimate with the prices
+of Lemma~\ref{lem:separate}. For a remaining part $P$ of size $s$
+let $d(P)$ be $g_m+\lambda(s-m)$ minus the sum of the cover prices
+of its groups. The deficits are nonnegative, at least $\gamma$ for
+$s\ne m$, and
+\begin{equation}\label{eq:deficit}
+ \sum_P d(P)< k g_m+\lambda(N-mk)-(1-\eps)q\le 6\eps k .
+\end{equation}
+Declare a part regular if it has size $m$ and $d(P)<\eta=10^{-10}$.
+The exceptional parts number at most $6\eps k/\eta<10^{-10}k$.
+Together they have fewer than $10^{-9}k$ vertices by \eqref{eq:scales},
+as every regular part has size $m$.
+
+For a regular part $P$, let $U_P$ be its union of sublists of size $q$
+and $D_P$ the colours occurring on exactly $m-1$ of these rows.
+By Lemma~\ref{lem:pin}, every colour of $U_P$ has price at least
+$g_m/2-4\eta$, since $g_m=2(m-1)/m$. Hence all $U_P$ lie in the same set
+\[
+ H=\{j:w_j\ge g_m/2-4\eta\},\qquad
+ |H|\le\frac{q}{g_m/2-4\eta}\le(2+2\cdot10^{-9})k .
+\]
+There is no full column on $P$. The total shortfall of the frequencies
+in $U_P$ from $m-1$ is
+\[
+ (m-1)|U_P|-mq \le (m-1)|H|-mq<2\cdot10^{-8}k .
+\]
+More directly, $(m-1)|H|-mq$ counts at least one unit for every
+colour of $H$ absent from $D_P$, so
+$|H\setminus D_P|<2\cdot10^{-8}k$. Also
+$|H|\ge mq/(m-1)\ge (2-4\eps)k$. Each of the $m$ co-singleton
+types in $D_P$ has size between $(2/m-10^{-6})k$ and $(2/m+10^{-6})k$.
+Indeed the type omitting row $i$ is contained in $H$ minus its $q$
+available colours, and these two sets differ by at most
+$|H\setminus D_P|$.
+
+Keep the colours of $H$ that belong to $D_P$ for at least $0.99k$
+regular parts $P$, and call this set $X$. Counting the pairs $(P,j)$
+with $j\in H\setminus D_P$ gives
+\begin{equation}\label{eq:pool}
+ |H\setminus X|<3\cdot10^{-6}k,\qquad
+ (2-4\cdot10^{-6})k\le |X|\le(2+2\cdot10^{-9})k.
+\end{equation}
+In particular, the colour sets $D_P$ contain almost all of $X$,
+and each colour of $X$ belongs to almost all of the $D_P$.
