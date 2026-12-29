@@ -65,9 +65,13 @@ This disproves the conjecture that a maximizer can always have independence
 number $\lceil n/k\rceil$. The distinction persists with a linear gap.
 At order $mk$ we prove the separate equal-part conjecture for
 $m=4,5,6$ and all sufficiently large $k$.
-The proof combines a weighted set cover bound, a separation argument,
-and exchanges inside a common set of colours. An affine plane supplies
-the counterexamples. We give explicit, deliberately loose thresholds.
+We also determine the maximum on a left neighbourhood of these orders.
+For general fixed ratios $a=n/k$, the leading coefficient of the
+maximum is a continuous function of $a$. On every unit interval with
+integer endpoints it is the maximum of finitely many effectively
+computable rational affine functions.
+For $3\le a\le4$ we find the two lines explicitly. This approach
+also gives a separate counterexample on $37\,999\,620$ vertices.
 \end{abstract}
 
 \section{The question and the results}\label{sec:results}
@@ -102,21 +106,28 @@ is $30$, whereas $\lceil n/k\rceil=6$.
 We first state the more general bound used to prove Theorem~\ref{th:counter}.
 Set
 \[
- B_m(k,r)=\floor{\frac{m-1}{m}(2k+r-1)}+1,\qquad
- r_m(n,k)=\max\left\{0,\floor{\frac{n-mk}{m^2}}\right\}.
+ B_m(k,r)=\floor{\frac{m-1}{m}(2k+r-1)}+1,\quad
+ r_m(n,k)=
+ \begin{cases}
+ \floor{(n-mk)/(m-1)} & n<mk,\\
+ \floor{(n-mk)/m^2} & n\ge mk .
+ \end{cases}
 \]
 \begin{theorem}\label{th:upper}
-Let $m\in\{3,4,5,6\}$, $k\ge 10^{110}$ and $k\le n\le (m+10^{-24})k$.
+Let $m\in\{3,4,5,6\}$, $k\ge 10^{110}$ and $|n-mk|\le 10^{-24}k$.
 Every $k$-chromatic $n$-vertex graph satisfies
 \[
  \ch(G)\le B_m(k,r_m(n,k)).
 \]
 If $G$ admits a proper $k$-colouring with every class of size at most
 $m(m+1)-1$, then $\ch(G)\le B_m(k,0)$ throughout this range.
+The bound $B_m(k,0)$ also holds without a class size restriction for
+every $k\le n\le mk$, by adding isolated vertices up to order $mk$.
 \end{theorem}
 
 \begin{corollary}\label{cor:plateau}
-For these $m,k$ and $mk\le n<mk+m^2$,
+For these $m,k$ and $(m-10^{-24})k\le n<mk+m^2$,
+$F(n,k)=B_m(k,r_m(n,k))$. In particular, for $mk\le n<mk+m^2$,
 \[
  F(n,k)=\ch(K_{m*k})=B_m(k,0)
  =\ceil{\frac{2(m-1)k-m+2}{m}}.
@@ -135,7 +146,7 @@ values of $k$ open here. The large threshold keeps the estimates explicit
 and is not intended to locate a transition.
 
 \paragraph{Route through the proof.}
-Section~\ref{sec:lower} proves all lower bounds. The upper bound starts by
+Section~\ref{sec:lower} gives the constructions near $mk$. The upper bound starts by
 assigning prices to colours. Section~\ref{sec:local} bounds the price of
 meeting all lists in a part. Section~\ref{sec:lines} shows that a common
 price vector controls parts of different sizes simultaneously.
@@ -145,6 +156,12 @@ Section~\ref{sec:finish} colours the exceptional parts and finishes
 by exchanges. For Theorem~\ref{th:counter} alone, only the $m=5$ line
 of the price lemma is needed. To disprove the conjecture without
 computing $F(n,k)$, it even suffices to bound parts of size at most $6$.
+Sections~\ref{sec:limit} and~\ref{sec:profile} use the price argument
+again to determine limiting coefficients for arbitrary fixed part
+sizes and order-to-chromatic-number ratios.
+Section~\ref{sec:example} gives a second route to a counterexample,
+with $k<12$ million. Section~\ref{sec:interval} evaluates the limiting
+coefficient throughout $3\le n/k\le4$.
 
 \input{lower}
 \input{local}
@@ -152,5 +169,8 @@ computing $F(n,k)$, it even suffices to bound parts of size at most $6$.
 \input{separation}
 \input{completion}
 \input{limit}
+\input{profile}
+\input{example}
+\input{first-interval}
 \input{references}
 \end{document}

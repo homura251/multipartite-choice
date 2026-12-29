@@ -18,6 +18,12 @@ Take $k\ge 10^{110}$ divisible by $25$ and $n=5k+25$. Theorem 1 gives the follow
 
 The conjecture predicts a maximizer with largest part **6**. The least possible independence number of a maximizer in this family is **30**. The threshold is a conservative sufficient bound. The proof also gives families with a gap growing linearly in $k$.
 
+## A smaller example with a separate proof
+
+Theorem 14 uses $k=11{,}999{,}880$ and $n=37{,}999{,}620$. Here $\lceil n/k\rceil=4$. Every graph under consideration with independence number at most four has choice number at most **16,147,986**. A complete multipartite graph with 222,220 parts of size twelve and all other parts of size three has choice number at least **16,147,987**.
+
+The [nine-point certificate](verification/order3.json) describes the bad lists. Each point represents 2,691,331 colours and each row excludes three points. The upper bound uses [variable pool sizes in Section 8.4](paper/profile.tex) and [a four-row calculation in Section 9](paper/example.tex). This comparison alone contradicts the conjecture. It does not identify the exact maximum for this smaller example.
+
 ## Why the large part helps
 
 Split $2k$ colours evenly into 25 groups indexed by the points of the affine plane over the field of five elements. Each line gives a list by excluding the five groups on it. Every list has size $8k/5$.
@@ -41,7 +47,21 @@ $$
 
 The all-$k$ equal-part formulas for $m=3,4$ are due to [Kierstead](https://doi.org/10.1016/S0012-365X(99)00157-0) and [Kierstead, Salmon and Wang](https://arxiv.org/abs/1407.3817). The results for $m=5,6$ cover sufficiently large $k$ in [Problem 1.5](https://arxiv.org/pdf/1308.6739#page=3). The manuscript does not settle all $k$ for those sizes or Conjecture 5.6 in general.
 
-Section 7 also characterizes the limit of $\operatorname{ch}(K_{s*k})/k$ for each fixed $s$ by the integrality gap of weighted set cover on $s$ elements.
+Theorem 2 and Corollary 3 also give exact values just below $mk$. For $(m-10^{-24})k\le n<mk$, substitute $r=\lfloor(n-mk)/(m-1)\rfloor$ into $B_m(k,r)$ in the paper.
+
+## The maximum at a fixed ratio
+
+Write $F(n,k)$ for the maximum over $k$-chromatic graphs on $n$ vertices and let $\Phi(a)=\lim_{k\to\infty}F(\lfloor ak\rfloor,k)/k$. [Section 8](paper/profile.tex) gives a finite procedure for computing $\Phi$ on any fixed unit interval with integer endpoints. The procedure can be very large. It compares two part sizes at a time with a **shared** set of colour prices. The approximation to $F(n,k)$ has a bounded error on the lower side and an $O(\sqrt{k\log k})$ error on the upper side for bounded $n/k$.
+
+[Theorem 15](paper/first-interval.tex) evaluates the entire interval $3\le a\le4$.
+
+$$
+\Phi(a)=\max\left\{\frac43+\frac{2(a-3)}{27},\ \frac12+\frac{a}{4}\right\}.
+$$
+
+The two lines meet at $a=66/19$. For every fixed $3<a<66/19$, restricting the independence number to at most 11 costs a linear amount in $k$.
+
+For equal part sizes, [Alon, Theorem 3.2](https://arxiv.org/pdf/2009.12692#page=10) established the existence of the limit of $\operatorname{ch}(K_{s*k})/k$. [Section 7](paper/limit.tex) identifies that limit with the maximum integrality gap of weighted set cover on $s$ elements and proves that it is a computable rational number.
 
 ## Reproduce the finite checks
 

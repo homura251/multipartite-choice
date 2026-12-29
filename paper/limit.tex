@@ -1,7 +1,9 @@
 \section{A limit for every fixed part size}\label{sec:limit}
 
-The price argument also gives a finite characterization beyond the
-part sizes used above. Let $\Gamma_s$ be the largest integrality gap of
+Alon~\cite[Theorem 3.2]{alon} proved that $\ch(K_{s*k})/k$ has a limit
+for every fixed $s$, denoted by $c(s)$ there, and raised the question
+of determining its value. We give a finite characterization.
+Let $\Gamma_s$ be the largest integrality gap of
 weighted set cover on $s$ elements, allowing arbitrary nonnegative
 costs and requiring positive fractional optimum. The fractional
 relaxation here requires coverage \emph{at least} one.
@@ -60,10 +62,3 @@ still gives a cover of the original instance of no greater cost.
 For $3\le s\le6$ the $s$ co-singletons with unit prices give ratio
 $2(s-1)/s$, by counting incidences. This proves the stated values.
 \end{proof}
-
-\paragraph{Scope.}
-The finite numerical estimates are included in the proof and can also
-be checked with the accompanying rational-arithmetic scripts. The scripts
-are not a formal verification of the entire argument. We do not obtain
-the all-$k$ formula for $m=5,6$ or decide Noel's equal-part conjecture
-for general $m$.

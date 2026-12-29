@@ -1,0 +1,155 @@
+\section{An explicit counterexample below forty million vertices}\label{sec:example}
+
+We prove a smaller counterexample using only parts of size at most four
+on the upper-bound side. The argument also supplies the first ingredients
+for evaluating $\Phi$ on $[3,4]$. We will use the template terminology
+of Section~\ref{sec:profile}. When convenient, split types to make every
+row mass exactly one as in Proposition~\ref{prop:limit}. This can only
+increase the minimum cover prices and preserves a shared budget. For
+upper bounds on nonnegative combinations of these prices it therefore
+suffices to consider exact row masses.
+
+\subsection{Three and four rows}
+A useful refinement of Lemma~\ref{lem:local} is that every nonstandard
+vertex on three rows has factor at most one, and on four rows at most
+$4/3$. Here and below a factor $b$ means $\tau\le b W(x)$.
+
+Indeed, if some coordinate is one, its column is disjoint from the other
+positive columns, leaving at most two or three rows, respectively.
+Otherwise each row contains at least two support indices. The distinct
+row sets of indices form an antichain, since their positive masses all
+sum to one. On three support indices this forces the three pairs, by
+independence of the support columns. Each index has mass $1/2$, so
+any two cover the rows, yielding factor $4/3$ and the standard vertex
+when there are three rows.
+
+On four support indices we need four distinct rows. Four triples give
+the standard vertex. Two or three triples leave too few possible pairs.
+With one triple the rows are, up to relabelling, $123,14,24,34$.
+The masses are $(1,1,1,2)/3$. Give the covers $14,24,34$ weight $2/9$
+each and $123$ weight $1/9$. The usage of each index is at most its
+mass. Thus $(7/9)\tau\le W(x)$. Finally, four pairs give a graph on
+four indices with four edges. A bipartite component would give a
+dependence by alternating signs, so it is a triangle with a pendant
+edge, say $12,13,23,14$. All masses equal $1/2$. The covers $12,13,234$
+have weight $1/4$ each within these capacities. This proves the claim.
+
+Consequently Lemma~\ref{lem:pin} applies to three rows for $\tau>1$
+and to four rows for $\tau>4/3$. For rational template masses one may
+clear denominators to use the lemma, with the unit of mass equal to
+$q$ copies. Equivalently, its proof works verbatim with masses in
+place of normalized counts. In particular, for a three-row side of
+price $u>1$ with total fractional cost at most $1-B$, each type
+appearing there costs at least
+\begin{equation}\label{eq:threepin}
+                       2u-2+2B .
+\end{equation}
+This follows by scaling the prices on that side by $1/(1-B)$.
+
+\paragraph{Pair coverings.}
+Let $L_j$ be the minimum possible largest block mass in a covering of
+all pairs of points by $j$ blocks, with total point mass one. We include
+pairs of a point with itself. In the application the points are types,
+the blocks are the types absent from each row, and the masses are
+normalized on a specified subfamily. We use the following values
+from Mills, as tabulated in~\cite[Section 3, after Lemma 3.4]{hhs}.
+\[
+\begin{array}{c|cccccccc}
+j&4&5&6&7&8&9&10&11\\\hline
+L_j&3/5&5/9&1/2&3/7&5/12&2/5&3/8&5/14
+\end{array}
+\]
+For the explicit example we need only $L_4\ge3/5$, with the following
+short proof. The sets of blocks containing each point intersect pairwise.
+A singleton would force a block of mass one. If each block has mass
+less than $3/5$, the mean size of the sets is less than $12/5$.
+Hence more than $3/5$ of the mass is on two-element sets. These pairs
+either have a common index or form a triangle. The first case is
+impossible by the mass bound. In the second, every set meets all three
+edges and therefore contains at least two triangle indices, also
+impossible.
+
+\begin{lemma}\label{lem:four}
+In any template on $i$ and $4$ rows with $i\le3$ and cover prices $u,v$,
+the interpolation \eqref{eq:mix} is at most $4/3$ at $a=19/6$.
+For $i=1$ we also have $10u+47v\le78$.
+\end{lemma}
+
+\begin{proof}
+For $i=1$, $u\le1$ suffices for the second claim if $v\le68/47$.
+Otherwise Lemma~\ref{lem:pin} and the refinement above give mass at
+least $2-1/v$ on the four-row side, all at prices at least $5v/2-3$.
+At least $1-1/v$ of that mass lies outside the singleton list. Thus
+\[
+                  u\le1-(1-1/v)(5v/2-3).
+\]
+Substituting gives $10u+47v\le78$, since the resulting bound increases
+up to $v=3/2$ and equals $78$ there. This and $u\le1$ imply
+$5u+13v\le24$ by splitting at $v=10/7$, proving the interpolation.
+For $i=2$ use $u\le1,v\le3/2$ directly.
+
+For $i=3$ we need $5u+v\le8$. Suppose otherwise. Put $e=4/3-u$,
+$s=v/2$, $p=2/3-2e$. Then $0\le e<1/30$ and $v>4/3+5e$.
+Let $T$ be the mass of types present on the first side, $f$ its full
+type mass and $B$ the cost of types outside that side. We have
+$2T+f\ge3$ and by \eqref{eq:threepin} all inside prices are at least
+$p$. Each outside type appearing on the other side costs at least
+$v-4/3$, by buying it and covering at most three remaining rows.
+
+Call a type cheap if its price is strictly below $s$. No two cheap
+types cover the second side. Let $c$ be the cheap mass inside, and
+let $O,O_c$ be the total and cheap masses outside, dropping types
+empty on both sides. Write $L=L_4$. Since each second-side row misses
+mass $T+O-1$,
+\[
+ L(c+O_c)\le T+O-1,\qquad
+ O-L O_c\le (1-L) B/(v-4/3).
+\]
+The second inequality charges cheap outside mass at price at least
+$v-4/3$ and other outside mass at least $s\ge(v-4/3)/(1-L)$.
+Counting full types at price at least $u$ gives
+\[
+ 1\ge B+sT-(s-p)c+(u-s)f
+ \ \ge\ \frac32s-\frac{s-p}{2L}
+       +B\left(1-\frac{(1-L)(s-p)}{L(v-4/3)}\right).
+\]
+Here $0\le s-(s-p)/L\le2(u-s)$, so the minimum under $2T+f\ge3$
+occurs at $T=3/2,f=0$. The coefficient of $B$ is positive since
+$(s-p)/(v-4/3)<1/2+2/5$. But the first two terms total
+$1+(v-4/3-5e)/3>1$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{th:smaller}
+Let $k=11\,999\,880$, $n=37\,999\,620$ and $\ell=16\,147\,986$.
+Every $k$-chromatic graph of order $n$ with independence number at
+most four has choice number at most $\ell$. Some complete $k$-partite
+graph of that order with independence number twelve has choice number
+at least $\ell+1$.
+\end{theorem}
+
+\begin{proof}
+Here $n/k=19/6$. For the lower bound take $r=k/54=222\,220$ and
+$m=3$ in Proposition~\ref{prop:plane}. Then $p=2k+r-1=24\,221\,979$
+is divisible by nine, $3k+9r=n$ and $2p/3=\ell$.
+
+For the upper bound complete the graph across colour classes and suppose
+there are bad lists. By the small pot lemma~\cite[Lemma 2.2]{nwwz}
+we can take their union to have size $M<n$. Indeed, choose a maximal
+set of vertices whose list union is smaller than its cardinality,
+which exists by Hall's theorem. Its complement has distinct representatives
+outside this union by maximality. The restriction to the set must
+therefore be bad, so one may copy one of its lists onto the complement.
+
+Use Lemma~\ref{lem:variable} with
+\[
+ J=4,\quad\theta=4000,\quad q=\ell-19\theta=16\,071\,986,\quad
+ \eps=1-\frac{4k}{3q}.
+\]
+Then $\theta\eps>35/2$ and $e^{35/2}>n$, the latter already by the
+first $31$ terms of the exponential series. The resulting numbers have
+mean greater than $4/3$. As in Section~\ref{sec:profile}, maximize the
+mean over distributions of mean size at most $19/6$. A single part of
+size at most three contributes at most $4/3$. A two-part optimum must
+mix $i\le3$ with $4$. Since $2^{i-1}+2^4-1\le19$, the two numbers
+are bounded by one template, contradicting Lemma~\ref{lem:four}.
+\end{proof}

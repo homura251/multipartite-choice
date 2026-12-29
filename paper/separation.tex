@@ -15,14 +15,15 @@ The remaining instance is still uncolourable.
 
 Let $k$ be the number of parts left, of total size $N$. We have
 $N\le mk+10^{-24}K$. If $k<K/100$ then each remaining list has size
-at least $B_m(K,r)-(K-k)\ge K/3+k-1>N$, allowing distinct colours.
+at least $B_m(K,r)-(K-k)\ge (1/3-10^{-24})K+k-1>N$, allowing
+distinct colours. Here $r\ge-10^{-24}K$ by the definition with rounding.
 Consequently $k\ge K/100\ge10^{108}$. Since $B_m(k,r)$ increases by
 at least one per unit increase of $k$, we can trim all remaining lists
 to $\ell=B_m(k,r)$. No remaining part of size $m$ has a common colour.
 With $\eps=10^{-22}$ we have
 \begin{equation}\label{eq:scales}
- N\le(m+\eps)k,\qquad 0\le r\le\eps k,\qquad
- g_m k-1\le \ell\le(g_m+\eps)k.
+ N\le(m+\eps)k,\qquad |r|\le\eps k,\qquad
+ (g_m-2\eps)k\le \ell\le(g_m+\eps)k.
 \end{equation}
 For the original assertion about order, $N-mk=n-mK$ is unchanged.
 For the assertion with bounded classes, the class size cap is unchanged.
@@ -33,7 +34,7 @@ and at most $14k^2$ colours. Put
  h=\ceil{10^{-54}k},\qquad q=\ell-\ceil{\eps k}.
 \]
 Thus $2^{100}h\le\lceil\eps k\rceil$ and
-$q\ge (g_m-2\eps)k$. Within a group, the \emph{type} of a colour
+$q\ge (g_m-4\eps)k$. Within a group, the \emph{type} of a colour
 is the subset of rows it occurs on in the trimmed lists of size $\ell$.
 
 \subsection{Distributing one unit of demand}
@@ -105,6 +106,7 @@ $s\ne m$, and
 \begin{equation}\label{eq:deficit}
  \sum_P d(P)< k g_m+\lambda(N-mk)-(1-\eps)q\le 6\eps k .
 \end{equation}
+The last step uses $4+\lambda+g_m<6$.
 Declare a part regular if it has size $m$ and $d(P)<\eta=10^{-10}$.
 The exceptional parts number at most $6\eps k/\eta<10^{-10}k$.
 Together they have fewer than $10^{-9}k$ vertices by \eqref{eq:scales},
@@ -126,7 +128,7 @@ in $U_P$ from $m-1$ is
 More directly, $(m-1)|H|-mq$ counts at least one unit for every
 colour of $H$ absent from $D_P$, so
 $|H\setminus D_P|<2\cdot10^{-8}k$. Also
-$|H|\ge mq/(m-1)\ge (2-4\eps)k$. Each of the $m$ co-singleton
+$|H|\ge mq/(m-1)\ge (2-6\eps)k$. Each of the $m$ co-singleton
 types in $D_P$ has size between $(2/m-10^{-6})k$ and $(2/m+10^{-6})k$.
 Indeed the type omitting row $i$ is contained in $H$ minus its $q$
 available colours, and these two sets differ by at most

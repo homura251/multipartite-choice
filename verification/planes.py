@@ -9,8 +9,6 @@ import json
 
 from cover_bounds import check
 
-CERT = Path(__file__).with_name("order5.json")
-
 
 def make_plane(m):
     if m not in (3, 4, 5):
@@ -72,8 +70,9 @@ def check_multiplicities(m, k, r):
 def main():
     for m in (3, 4, 5):
         plane = make_plane(m)
-        if m == 5:
-            supplied = json.loads(CERT.read_text(encoding="utf-8"))
+        if m in (3, 5):
+            cert = Path(__file__).with_name(f"order{m}.json")
+            supplied = json.loads(cert.read_text(encoding="utf-8"))
             check(supplied == plane, "recorded incidence certificate")
             plane = supplied
         count = audit(plane)

@@ -4,12 +4,25 @@ For the standard lower bound~\cite[Construction 1.4]{nwwz}, split
 $2k-1$ colours as evenly as possible into $m$ groups. On each part of
 $K_{m*k}$ use the $m$ complements of these groups as lists. Each part needs
 at least two colours and the minimum list size is $B_m(k,0)-1$.
-This proves the lower bound of Corollary~\ref{cor:plateau}, by adding
-isolated vertices if necessary. Theorem~\ref{th:upper} gives its upper bound.
+This gives the lower bound of Corollary~\ref{cor:plateau} for $n\ge mk$
+by adding isolated vertices if necessary.
+
+For $n<mk$, let $D=mk-n$ and $b=\lceil D/(m-1)\rceil=-r_m(n,k)$.
+Shrink $b$ parts by a total of $D$ vertices, keeping them nonempty.
+This is possible since $b\le k$ and $b\le D\le b(m-1)$.
+Use the same construction on the $k-b$ unchanged parts, now with
+$p=2k-b-1$ colours, and give every vertex of a shrunken part the
+whole palette. The minimum list size is at least
+$p-\lceil p/m\rceil=B_m(k,-b)-1$. The parts together need at least
+$2(k-b)+b=p+1$ colours. This proves the remaining lower bound of
+Corollary~\ref{cor:plateau}. Theorem~\ref{th:upper} gives its upper bounds.
 
 The key change is to make one part require \emph{three} colours while
-keeping the same proportion of available colours. We give the construction
-with several such parts.
+keeping the same proportion of available colours. The excluded sets
+will be blocks of an affine plane, a standard pair covering with small
+block measure (see Hall, Horsley and Stinson~\cite{hhs}).
+We use all lines for a large part and a single parallel class for a
+small one, on the same palette.
 
 \begin{proposition}\label{prop:plane}
 Suppose $m\in\{3,4,5\}$, $1\le r\le k$, and put $p=2k+r-1$.

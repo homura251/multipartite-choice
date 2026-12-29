@@ -1,0 +1,251 @@
+\section{A finite formula at every fixed ratio}\label{sec:profile}
+
+The extremal problem allows both a mixture of part sizes and arbitrarily
+large individual parts. The first issue requires a common palette for two
+sizes. The second requires a bound on which two sizes to consider.
+
+\begin{theorem}\label{th:profile}
+There is a continuous function $\Phi:[1,\infty)\to\R$ such that for
+each fixed integer $d\ge1$, uniformly for integers $dk\le n\le(d+1)k$,
+\begin{equation}\label{eq:profile}
+ k\Phi(n/k)-O_d(1)\ \le\ F(n,k)\
+ \le\ k\Phi(n/k)+O_d\bigl(\sqrt{k\log k}\bigr).
+\end{equation}
+On each $[d,d+1]$ the function is the maximum of an effectively
+computable finite list of affine functions with rational coefficients.
+It is $1$ on $[1,2]$ and strictly increasing on $[2,\infty)$.
+In particular $\lim_{k\to\infty}F(\lfloor ak\rfloor,k)/k=\Phi(a)$
+is a computable rational number for each rational $a\ge1$.
+\end{theorem}
+
+\noindent
+For $1\le a\le3$ we have $\Phi(a)=\max\{1,(a+1)/3\}$ by
+Theorems 1.2 and 1.3 of~\cite{nwwz}. Indeed, if $n-k$ is even,
+parts of sizes one and three attain their upper bound. Otherwise use
+$n-1$ vertices and add an isolated vertex. Fix $d\ge3$ for the rest
+of the proof.
+
+\subsection{Two sizes on a shared palette}
+For $1\le i\le d<j$ a template consists of a finite family of pairs
+$(A_t,B_t)$ of subsets of $[i]$ and $[j]$, respectively, with masses
+$x_t>0$ and prices $w_t\ge0$. Require
+\[
+ \sum_{t:\,l\in A_t}x_t\ge1\quad(l\in[i]),\qquad
+ \sum_{t:\,l\in B_t}x_t\ge1\quad(l\in[j]),\qquad
+ \sum_t x_tw_t\le1 .
+\]
+A type may be empty on one side. Write $u$ and $v$ for the minimum
+prices of covers on the first and second sides separately, using the
+same prices. Its value at $a\in[d,d+1]$ is
+\begin{equation}\label{eq:mix}
+             \frac{(j-a)u+(a-i)v}{j-i}.
+\end{equation}
+We have $u\le\Gamma_i\le H_i$ and $v\le\Gamma_j\le H_j$ by the fractional
+covers and the greedy bound in Section~\ref{sec:lines}. A fractional
+cost of zero gives an integral cost of zero. Also $\Gamma_i$ is
+nondecreasing in $i$ by repeating a row.
+
+For fixed $i,j$ a finite list of rational templates suffices to maximize
+\eqref{eq:mix} for every $a$. Discard types empty on both sides and merge
+duplicates by adding masses and keeping the cheapest price. Cap each mass
+at one. These operations preserve coverage and both cover prices without
+increasing the budget. For the given prices minimize the budget over the
+coverage constraints and $0\le x_t\le1$. Choose a vertex and drop types
+of mass zero. This can only increase the two cover prices. There are
+finitely many resulting rational mass vectors over all families of types.
+
+For each such vector enumerate the vertices in variables $w,U,V\ge0$
+subject to
+\[
+ \sum_t x_tw_t\le1,\qquad
+ U\le\sum_{t\in I} w_t\quad(I\text{ covers }[i]),\qquad
+ V\le\sum_{t\in I} w_t\quad(I\text{ covers }[j]).
+\]
+The polytope is bounded because every retained mass is positive and
+both sides have covers. Maximizing \eqref{eq:mix} with $U,V$ in place
+of $u,v$ is linear. At each vertex one may use the actual cover prices,
+as the coefficients are nonnegative. This gives the claimed finite list.
+
+\subsection{Finding a finite cutoff}
+For each $b\in\{d-1,d\}$ we first construct a rational template with
+$i=b$, $j\ge b+2$, $u=\Gamma_b$ and $v>\Gamma_b$. For $b\ge3$ take the
+rational optimum in Proposition~\ref{prop:limit}, discard zero masses
+and multiply prices by $\Gamma_b$. The budget is one and the cover price
+is $\Gamma_b$, since it is at least that value and cannot be greater.
+For $b=2$ take two singleton types each with mass one and price $1/2$.
+
+The total mass $T$ of positive-price types exceeds one. This holds by
+construction for $b=2$. For $b\ge3$ the co-singletons give $\Gamma_b>1$.
+There is a row missed by all free types, so $T\ge1$. In case of equality
+every such row lies in all positive-price types. The cheapest of these
+costs at most one and, with the free types, covers all rows, a contradiction.
+
+Let $w_*>0$ be the smallest positive price. Split every positive-price
+type into copies of the same price and first-side incidence, dividing
+its mass into rational pieces of size at most $\delta$, where
+$0<\delta<w_*(T-1)/\Gamma_b$. The first cover price is unchanged.
+For the second side take as rows all subsets of positive-price copies
+of mass at least one, with a copy incident to a row exactly when it
+belongs to the subset. Repeat rows if necessary to reach $j\ge b+2$.
+A cover leaves unselected positive-price copies of total mass less
+than one. It therefore costs more than $w_*(T-1)/\delta>\Gamma_b$.
+
+The two templates give lower lines $\Gamma_d+\sigma(a-d)$ and
+a line of positive slope worth $\Gamma_{d-1}+\eta$ at $d$, for some
+effective $\sigma,\eta>0$. Choose an integer $J>2(d+1)$ at least as
+large as both second sides and so large that
+\begin{equation}\label{eq:cutoff}
+           4H_J/J<\min\{\sigma,\eta/(d+1)\}.
+\end{equation}
+Define $\Phi(a)$ on $[d,d+1]$ as the maximum of $\Gamma_d$ and all the
+finite lists above for $1\le i\le d<j\le J$. Thus $\Phi\le H_J$ and
+both lower lines are available as bounds for $\Phi$.
+
+\subsection{Realizing a line}
+Let $a=n/k$. For a maximizing template take
+$k_j=\lfloor(n-ik)/(j-i)\rfloor$ parts of size $j$ and $k_i=k-k_j$
+parts of size $i$. Add isolated vertices up to order $n$.
+The required total price $T'=k_i u+k_j v$ differs from $k\Phi(a)$
+by at most $H_J$. Set $q=\lceil T'\rceil-1$. For large $k$ make
+$\lfloor q x_t\rfloor$ colours of each type $t$, each of price $w_t$.
+Use the first side identically on all small parts and the second on
+all large ones. The entire palette costs at most $q<T'$ and the parts
+need disjoint covers of total cost at least $T'$. With $M$ types each
+row gets at least $q-M$ colours. This loss is bounded in terms
+of $d$. If the constant $\Gamma_d$ wins, the construction in
+Proposition~\ref{prop:limit} with isolated vertices gives the same
+lower estimate. This proves the left side of \eqref{eq:profile}.
+
+\subsection{Pools of variable sizes}\label{sec:variable}
+We give a quantitative version of Lemma~\ref{lem:separate}. Allowing
+different pool sizes reduces the error. Keeping track of two groups
+at a time also gives a smaller explicit example in
+Section~\ref{sec:example}.
+
+\begin{lemma}\label{lem:variable}
+Suppose that lists of size $\ell$ using $M$ colours on groups of at most
+$J$ rows cannot be coloured with disjoint palettes across groups.
+Let $\theta$ be a positive integer, $0<\eps<1$, $M e^{-\theta\eps}<1$
+and $\ell>2^{J-1}\theta$. For any chosen $q>0$ there are nonnegative
+numbers $y_P$ on the groups with $\sum_P y_P>(1-\eps)q$ and the following
+properties. For a group of $i$ rows, $y_P\le\Gamma_i$ if
+$q\le\ell-2^{i-1}\theta$. For two groups of $i\le j$ rows, if
+\begin{equation}\label{eq:loss}
+       q\le\ell-(2^{i-1}+2^j-1)\theta,
+\end{equation}
+their two numbers are at most the respective cover prices of one
+template on these groups.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:separate}, an option for one group chooses distinct
+types covering it, each with a pool of colours of that type. Now allow
+any pool of size $s>\theta$. Options exist since small types cost each
+row at most $2^{J-1}\theta$ colours. An option has two load vectors. On
+each member of a chosen pool it has actual load $1/s$ and auxiliary
+load $1/(s-\theta)$, and both loads vanish elsewhere.
+
+If the sum of the convex hulls of the auxiliary vectors contains a
+vector at most $1-\eps$ in every coordinate, choose independent random
+options with that expected auxiliary load. Fix a colour. Its actual
+and auxiliary loads $D,E$ from an individual group satisfy
+\[
+ e^{\theta D}\le 1+\theta E,
+ \qquad\text{since}\quad e^{\theta/s}\le(1-\theta/s)^{-1}.
+\]
+By independence and exponential Markov, the probability that this
+colour has total actual load above one is at most
+$\exp(-\theta+\theta(1-\eps))$. By the hypothesis on $M$, some selection
+has actual load at most one everywhere, giving a colouring by Hall's
+theorem as before.
+
+Strict separation now gives nonnegative prices $w$ of sum $q$ for which
+the sum of the minimum \emph{auxiliary} option prices exceeds $(1-\eps)q$.
+Let $y_P$ be that minimum on group $P$. For a nonempty type on $P$,
+let $C$ be the set of colours of that type. Its cheapest auxiliary
+pool price is
+\[
+       r_C=\min_{S\subseteq C,\ |S|>\theta}
+           \frac{\sum_{c\in S}w_c}{|S|-\theta},
+\]
+where an empty minimum is infinite. Raise the price of each $c\in C$
+to $\max(w_c,r_C)$ and retain the fraction $\min(1,w_c/r_C)$ of its
+mass, using fraction one for $r_C=0$ and zero for $r_C=\infty$.
+The total loss on $C$ is at most $\theta$. For $0<r_C<\infty$, apply
+the definition to the subset with $w_c<r_C$ if it has more than
+$\theta$ members. Otherwise the bound is immediate.
+
+For two groups take for each colour the larger raised price and the
+smaller retained fraction, leaving absent colours unchanged on that
+side. Drop zero fractions and divide the remaining fractions by $q$
+to obtain masses. The budget is at most one since each fraction times
+its new price is at most its old price. A row on the first side loses
+at most $(2^{i-1}+2^j-1)\theta$ before division, by counting types
+containing it and all nonempty types on the other side. The other
+bound $(2^{j-1}+2^i-1)\theta$ is no larger. Thus \eqref{eq:loss}
+guarantees coverage. Every cover on one side yields an option of at
+most that price by taking a cheapest pool for each distinct used type.
+For a single group only its own type losses apply. This proves both
+claims.
+\end{proof}
+
+\subsection{Bounding arbitrary part sizes}
+Set $\theta=\lceil\sqrt{k\log k}\rceil$ with natural logarithm, and put
+\[
+ \ell=\ceil{k\Phi(a)+(2^{J+1}+8H_J)\theta},\qquad
+ q=\ell-2^{J+1}\theta,\qquad \eps=4\theta/k.
+\]
+For large $k$, $q\ge k\Phi(a)+8H_J\theta$ and
+$(1-\eps)q>k\Phi(a)$ since $\Phi(a)\le H_J$ and $\eps<1/2$.
+Suppose that a complete $k$-partite graph of order $n$ has bad lists
+of size $\ell$. Split each part larger than $J$ into groups of size
+$J$ with one possible remainder. There are $O_d(k^2)$ colours and
+$e^{-\theta\eps}\le k^{-4}$. Apply Lemma~\ref{lem:variable} and write
+$y_P$ for the sum of its numbers on the groups of an original part $P$.
+Then $\sum_P y_P>k\Phi(a)$.
+
+Consider probability distributions on the original parts such that
+the mean size is at most $a$. The uniform distribution is feasible.
+The maximum mean of $y_P$ occurs at a vertex. This is either a single
+part of size at most $a$ or a mixture of two sizes $i<a<j$ with mean
+exactly $a$, since only normalization and one mean constraint can bind
+in addition to nonnegativity.
+
+For two unsplit parts the joint template of Lemma~\ref{lem:variable} bounds
+their mean price by \eqref{eq:mix}, hence by $\Phi(a)$.
+A single part of size at most $d$ has price at most $\Gamma_d$.
+At $a=d+1$, the single part of size $d+1$ is also covered by the formula,
+by using one of its rows for a first side of size one with zero coefficient.
+
+It remains to bound a mixture with $j>J$. Its larger part has price
+at most $\lceil j/J\rceil H_J\le2jH_J/J$ by the greedy bound for each
+group. As $j-i\ge j/2$, its mixture with the smaller part costs at most
+\[
+             \Gamma_i+(a-i)\,4H_J/J.
+\]
+For $i=d$ this is at most $\Gamma_d+\sigma(a-d)$.
+For $i<d$ it is at most $\Gamma_{d-1}+\eta$ by \eqref{eq:cutoff}.
+Both bounds are at most $\Phi(a)$. This contradicts the mean for the
+uniform distribution and proves \eqref{eq:profile}.
+
+At a shared endpoint $d$ the formulas on neighbouring intervals agree
+by applying the limit to $n=dk$. Continuity follows. For strict increase
+on $[d,d+1]$, if $\Phi(d)=\Gamma_d$ use the lower line of slope $\sigma$
+and convexity. If $\Phi(d)>\Gamma_d$, any maximizing line there has
+positive slope since its first-side value is at most $\Gamma_d$.
+Again convexity gives strict increase. This proves
+Theorem~\ref{th:profile}.\hfill$\square$
+
+\paragraph{Consequences and scope.}
+For each $m\ge3$ the comparison $\Phi(m)>\Gamma_m$ is a finite decision.
+A strict inequality would refute the equal-part conjecture at that $m$
+for all sufficiently large $k$. Equality alone cannot settle its exact
+integer assertion. The results above give $\Phi(m)=\Gamma_m$ for
+$3\le m\le6$. Corollary~\ref{cor:plateau} gives the left derivative
+$1/m$ there, while Section~\ref{sec:lower} gives the right derivative
+$(m-1)/m^3$ for $3\le m\le5$. The finite formula prioritizes
+computability over efficiency. We do not obtain the all-$k$ result
+for $m=5,6$ or decide the equal-part conjecture in general.
+
+The accompanying scripts check finite numerical estimates. They do not
+formally verify the general argument.

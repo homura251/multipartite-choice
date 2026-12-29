@@ -25,8 +25,10 @@ Z_MAX = Q(5, 10**6)
 
 
 def separation():
-    check(100 * Q(1, 10**24) == EPS, "scale after peeling")
-    check(Q(1, 3) - Q(1, K) > Q(5, 100) + Q(1, 10**24),
+    radius = Q(1, 10**24)
+    check(100 * radius == EPS, "scale after peeling")
+    check(radius/2 + Q(1, K) <= radius, "negative r after rounding")
+    check(Q(1, 3) - radius - Q(1, K) > Q(5, 100) + radius,
           "distinct colours after many common parts")
     check(2**100 * (H_MIN + U) < EPS and 2*U <= EPS, "reserve and trimming")
     # e^t - 1 <= t + (2/3)t^2 from sum_{n>=2} t^(n-2)/n! <= 1/(2(1-t)).
@@ -42,14 +44,16 @@ def separation():
 
 def near_case(m):
     g = G[m]
-    lo, hi = g - U, g + EPS                    # Bounds on ell/k.
-    q = g - 2*EPS                             # Lower bound on q/k.
+    lo, hi = g - 2*EPS, g + EPS               # Bounds on ell/k.
+    q = g - 4*EPS                             # Lower bound on q/k.
     check(g == 2 * Q(m - 1, m), ("density", m))
+    check(Q(m - 1, m) * (2 - EPS - U) >= lo, ("negative shift", m))
+    check(lo - EPS - U >= q, ("trimming", m))
     check(Q(m - 1, m) * (2 + EPS) + U <= hi, ("list size", m))
     check(hi < 2 and m + EPS < 7, ("universe", m))
-    check(g + EPS - (1 - EPS) * q <= 6*EPS, ("deficit", m))
+    check(g + Q("0.167") * EPS - (1 - EPS) * q <= 6*EPS, ("deficit", m))
     check(Q(m + 1, 2)*g - (m-1) == g/2 and Q(m+1, 2) <= 4, ("prices", m))
-    h_lo = 2 - 4*EPS
+    h_lo = 2 - 6*EPS
     h_hi = 2 + H_EXTRA
     check(m*q/(m-1) >= h_lo, ("high-price lower", m))
     check(hi/(g/2 - 4*ETA) < h_hi, ("high-price upper", m))
@@ -87,13 +91,33 @@ def exceptional_cover(m):
         check(b == -(-((m-1)*a-m+2)//m), "ceiling identity")
 
 
+def signed_allowances(m):
+    # Both linear bounds on t(s). Above m, increasing s by m^2
+    # raises t by one and each right hand side by at least one.
+    for s in range(1, m + m*m):
+        t = 2 + (s-m)//(m*m)
+        for divisor in (m-1, m*m):
+            check((t-2)*divisor <= s-m, ("allowance", m, s, divisor))
+    # Shrink b parts by D vertices. Test all residues of D modulo m-1,
+    # b modulo m and k modulo m, including the large threshold itself.
+    for d in range(1, m*(m-1) + 1):
+        b = (d + m-2)//(m-1)
+        check(-b == (-d)//(m-1) and b <= d <= b*(m-1), ("shrink", m, d))
+        for k in range(K, K+m):
+            p = 2*k-b-1
+            minimum = p - (p+m-1)//m
+            check(minimum == (m-1)*p//m, ("left minimum", m, k, d))
+            check(2*(k-b)+b == p+1, "shortage on shrunken parts")
+
+
 def main():
     separation()
     print("PASS  separation, exponential tail and exceptional set bounds")
     for m in range(3, 7):
         near_case(m)
         exceptional_cover(m)
-        print(f"PASS  m={m}: palette, representatives, exceptional cover, exchanges")
+        signed_allowances(m)
+        print(f"PASS  m={m}: signed shifts, palette, exceptional cover, exchanges")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,10 @@ We return to the unsplit parts and to the lists of size $\ell$.
 The sublists from the price argument will only be used to certify that
 certain colours are available.
 
+The case of two colours below is a pair covering bound on the omitted
+sets. Compare~\cite[Theorems 1.1 and 1.2, Lemma 4.2]{hhs}. We give
+an elementary argument with explicit slack for the list sizes here.
+
 \begin{lemma}\label{lem:pair}
 Let $3\le m\le6$ and let each of $s$ lists omit at most a
 $1/m+10^{-5}$ fraction of a nonempty finite palette. They have a cover
@@ -72,11 +76,15 @@ number at least $\ell-2z-10^{-9}k$. By \eqref{eq:scales} and
 Lemma~\ref{lem:pair} covers the remaining rows of a part of original
 size $s$ with at most $t_m(s)$ unused colours of $X$.
 
-In the order bound, the total of these allowances is at most
+To sum the allowances, note that for every $s\ge1$,
 \[
- 2b+\floor{\frac{\sum_{P\ {\rm exceptional}}(|P|-m)}{m^2}}
- =2b+\floor{\frac{N-mk}{m^2}}\le 2b+r .
+ t_m(s)\le 2+\frac{s-m}{m^2},
+ \qquad t_m(s)\le 2+\frac{s-m}{m-1}.
 \]
+For the second inequality use $t_m(s)=1$ when $s<m$.
+The sum of $|P|-m$ over exceptional parts is exactly $N-mk=n-mK$.
+Use the first inequality if this sum is nonnegative and the second
+otherwise. Rounding the total down gives at most $2b+r_m(n,K)$.
 In the bounded-class assertion each allowance is at most two, also
 giving $2b+r$ since $r=0$. Thus, for the remaining $l=k-z-b$ regular
 parts, choose any $2l$ unused colours of $X$ and denote this set by $Y$.

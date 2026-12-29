@@ -6,11 +6,12 @@ sys.dont_write_bytecode = True
 import cover_bounds
 import exchanges
 import planes
+import ratio_bounds
 import scales
 
 
 def main():
-    for suite in (cover_bounds, scales, planes, exchanges):
+    for suite in (cover_bounds, scales, planes, ratio_bounds, exchanges):
         suite.main()
     print("All finite checks passed. The general argument is in the manuscript.")
 

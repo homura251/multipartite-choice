@@ -1,0 +1,169 @@
+\section{The full interval from three to four}\label{sec:interval}
+
+\begin{theorem}\label{th:interval}
+For $3\le a\le4$,
+\[
+      \Phi(a)=\max\left\{\frac43+\frac{2(a-3)}{27},
+                         \frac12+\frac a4\right\}.
+\]
+For each fixed $3<a<66/19$, imposing independence number at most
+$11$ decreases the maximum at $n=\lfloor ak\rfloor$ by $\Omega_a(k)$.
+\end{theorem}
+
+\begin{proof}
+The first lower line comes from small and large parts of sizes $3,12$
+in Proposition~\ref{prop:plane}, taking
+$r=\lfloor(n-3k)/9\rfloor$ and padding with isolated vertices.
+The second uses the four co-singletons of mass $1/3$ and price $3/4$
+each. Use any three of those types for a singleton side. This gives
+prices $3/4,3/2$ and the line follows by Section~\ref{sec:profile}.
+
+The lines meet at $a_*=66/19$ with value $26/19$. By convexity and the
+known endpoint values, we only need the upper bound at $a_*$.
+For any template with $i\le3<j$, it suffices to show
+\begin{equation}\label{eq:cross}
+                (19j-66)u+(66-19i)v\le26(j-i).
+\end{equation}
+For $i=1,j=4$ this is Lemma~\ref{lem:four}. For $i=1,j=5$,
+$u\le1$ suffices unless $v>75/47>1.591$. In that case
+\eqref{eq:five} forces $u\le1-0.247\cdot0.773$ by the mass outside
+the singleton, and $v\le8/5$ suffices. For $i=1,j\ge6$, use
+$u\le1$ and $g_j\le1+7(j-1)/47$. For $i=2$ use $u\le1$ and
+$g_j\le1+(j-2)/4$.
+
+\paragraph{The test for three rows.}
+For $i=3$ put $e=4/3-u$, $\lambda=2/27+19e/9$ and
+\[
+       V_j=u+(j-3)\lambda=\frac{2(j+15)}{27}
+                                     +\frac{19j-66}{9}e .
+\]
+We want $v\le V_j$. For $j\ge14$ the local factor is at most
+$2(j+15)/27$. This holds for $14,15,16$ by the table. For $j\ge17$
+use the last induction in Lemma~\ref{lem:local}. For a remainder
+$r\ge14$ use $1/j<2/27$. For $r\le13$ check
+$1-r/17+g_r\le64/27$ and use $13/17^2<2/27$.
+
+Suppose $4\le j\le13$ is the smallest size with a violating template.
+Since $v\le g_j$, we have
+\begin{equation}\label{eq:ej}
+ 0\le e<E_j:=\frac{9}{19j-66}\left(g_j-\frac{2(j+15)}{27}\right)
+           \le1/12 .
+\end{equation}
+Use exact masses. Write $T,f,B$ for the same quantities as in the
+proof of Lemma~\ref{lem:four}. In particular
+\[
+ 2T+f\ge3,\qquad B\le1-3u/4=3e/4,\qquad
+ p=2/3-2e\le w_c\quad\text{on the three-row side}.
+\]
+For $j>4$, each type appearing only on the other side costs more than $\lambda$.
+Indeed, buy that type and cover the remaining $j-1$ rows after deleting
+one row that it covers. For $j>4$ apply minimality, since restricting
+the second side of the same template preserves feasibility. For $j=4$
+we will not need this observation.
+
+\paragraph{Four rows.}
+Here we split every price $w$ into two nonnegative prices
+$\theta F(w)$ and $G(w)=w-\theta F(w)$, with
+\[
+ \theta=5/9-5e,\qquad c_0=u-3p/2,\qquad
+ R(w)=\min\{c_0,\max(0,w-p)\},\qquad F(w)=w-R(w).
+\]
+Each type on the first side has $F(w)\ge p$ and each full type has
+$F(w)\ge3p/2$. The first price therefore uses at least $3\theta p/2$
+of the budget.
+
+Decompose the exact masses on the four-row side into vertices. At a
+nonstandard vertex the fractional cost in $G$ is at least
+$3(1-\theta)v/4$ by Section~\ref{sec:example}. At a standard vertex
+any two support columns cover. If $w+w'\ge v$, then
+$R(w)+R(w')\ge v-2p$, since $c_0\ge v-2p$ by $u\ge5/4$ and $v\le3/2$.
+Thus each pair costs at least $v-2\theta p$ in $G$ and the vertex costs
+at least $2(v-2\theta p)/3$. Hence
+\[
+  1\ge\frac32\theta p+
+         \min\left\{\frac34(1-\theta)v,\frac23(v-2\theta p)\right\}.
+\]
+At $v=V_4$ the two alternatives on the right exceed or equal one,
+with respective excesses
+\[
+       \frac{2}{81}-\frac{55}{54}e+\frac{115}{6}e^2,\qquad
+       \frac53e^2 .
+\]
+The first quadratic has negative discriminant. Since both alternatives
+increase strictly in $v$, this excludes $v>V_4$.
+
+\paragraph{Five through eleven rows.}
+Set $s=V_j/2$, $L=L_j$ and $p'=p+2B\le2/3$. By
+\eqref{eq:threepin} all inside prices are at least $p'$.
+Use the cheap types of price below $s$, with masses $c,O_c$ inside and
+outside as before. Their missed sets on the $j$ rows cover all pairs,
+so
+\[
+ Lc\le T-1+O-L O_c\le T-1+(1-L)B/\lambda .
+\]
+In the last step every cheap outside type costs at least $\lambda$
+and every other outside type costs at least $s\ge\lambda/(1-L)$.
+As $0\le A=s-(s-p')/L\le2(u-s)$, the same count as in
+Lemma~\ref{lem:four} gives
+\begin{align*}
+ 1&\ge B+sT-(s-p')c+(u-s)f\\
+  &\ge \frac32s-\frac{s-p}{2L}
+             +B\left(1+\frac1L-\frac{(1-L)(s-p)}{L\lambda}\right).
+\end{align*}
+In fact the last line exceeds one. To make the finite checks explicit,
+put
+\[
+ Q(e)=3s/2-(s-p)/(2L)-1,\qquad D(e)=(1-L)(s-p)/(L\lambda).
+\]
+The function $Q$ is affine, and $D$ increases since
+$(s-p)/\lambda=(j-3)/2+3e/(2\lambda)$. Lower bounds rounded down for
+\[
+ \min\{Q(0),Q(E_j)\}
+      -\tfrac34 E_j\max\{0,D(E_j)-1-1/L\}
+\]
+are given below. This expression bounds the excess from below since
+$B\le3E_j/4$.
+\[
+\begin{array}{c|rrrrrrr}
+ j&5&6&7&8&9&10&11\\\hline
+ \text{lower bound}&.013&.041&.034&.041&.036&.019&.007
+\end{array}
+\]
+The other checks are also affine. At $e=0,E_j$ one has
+$s(1-L)\ge\lambda$, $s-(s-p)/L\ge0$ and
+$s-(s-2/3)/L\le2(u-s)$. These imply the bounds on $A$ throughout.
+
+\paragraph{Twelve or thirteen rows.}
+By \eqref{eq:ej}, $e<0.003$. The full mass satisfies
+$f\le3e/u$ by Lemma~\ref{lem:pin}, and the outside mass is at most
+$B/\lambda$. Thus
+\[
+ 1.496\le(3-f)/2\le T\le1/p<1.514,\qquad B/\lambda<0.031 .
+\]
+Draw three independent types according to mass on the first side.
+The probability of failing to cover the other side is at most
+\[
+ 13\left(\frac{1.514-1+0.031}{1.496}\right)^3<0.64 .
+\]
+The total price $Z$ counting repetitions satisfies $Z\ge3p=2-6e$
+and $\Exp Z\le3/T\le2+1.6e$, using $T\ge(3-3e/u)/2$.
+By conditioning the nonnegative excess above $3p$ on success,
+\[
+             v\le 2-6e+7.6e/0.36\le2+18e\le V_j .
+\]
+This eliminates the final case and proves the formula.
+
+\paragraph{Restricting the largest part.}
+With parts of size at most $11$, the same finite upper bound in
+Section~\ref{sec:profile} uses only the constant $4/3$ and templates
+with $j\le11$. An affine function bounded by the first line at both
+$3$ and $a_*$ could reach it in the interior only by agreeing at both
+endpoints. At $3$ all the $i=1,2$ interpolations are strictly below
+$4/3$ by the bounds just proved and the local table. For $i=3$ equality
+there requires $u=4/3$. Then $B=f=0$, $T=3/2$ and all inside prices
+equal $2/3$. Outside types are free. After using them, each remaining
+row misses at most one third of the inside mass. Two inside types
+suffice by $L_j>1/3$ for $j\le11$, so $v\le4/3$. This fails to meet
+the first line at $a_*$. Finiteness gives a strict gap at every fixed
+interior ratio, which dominates the sublinear error for large $k$.
+\end{proof}
