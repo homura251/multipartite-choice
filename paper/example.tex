@@ -1,8 +1,8 @@
-\section{An explicit counterexample below forty million vertices}\label{sec:example}
+\section{A counterexample on nine million vertices}\label{sec:example}
 
 We prove a smaller counterexample using only parts of size at most four
 on the upper-bound side. The argument also supplies the first ingredients
-for evaluating $\Phi$ on $[3,4]$. We will use the template terminology
+for evaluating $\Phi$ on $[3,5]$. We will use the template terminology
 of Section~\ref{sec:profile}. When convenient, split types to make every
 row mass exactly one as in Proposition~\ref{prop:limit}. This can only
 increase the minimum cover prices and preserves a shared budget. For
@@ -36,8 +36,7 @@ have weight $1/4$ each within these capacities. This proves the claim.
 
 Consequently Lemma~\ref{lem:pin} applies to three rows for $\tau>1$
 and to four rows for $\tau>4/3$. For rational template masses one may
-clear denominators to use the lemma, with the unit of mass equal to
-$q$ copies. Equivalently, its proof works verbatim with masses in
+clear denominators to use the lemma, with $q$ copies per unit of mass. Equivalently, its proof works verbatim with masses in
 place of normalized counts. In particular, for a three-row side of
 price $u>1$ with total fractional cost at most $1-B$, each type
 appearing there costs at least
@@ -46,81 +45,65 @@ appearing there costs at least
 \end{equation}
 This follows by scaling the prices on that side by $1/(1-B)$.
 
-\paragraph{Pair coverings.}
-Let $L_j$ be the minimum possible largest block mass in a covering of
-all pairs of points by $j$ blocks, with total point mass one. We include
-pairs of a point with itself. In the application the points are types,
-the blocks are the types absent from each row, and the masses are
-normalized on a specified subfamily. We use the following values
-from Mills, as tabulated in~\cite[Section 3, after Lemma 3.4]{hhs}.
+\subsection{Sharing the budget}
+The important restriction is that both sides pay for colours from the
+same budget. We give a way to deduct the contribution of one side while
+retaining a lower bound on the price of every cover on the other.
+
+\begin{lemma}\label{lem:charge}
+Use exact masses and cover prices $u,v$ on $i,j$ rows with $v\ge u$.
+If $i=1$, then
 \[
-\begin{array}{c|cccccccc}
-j&4&5&6&7&8&9&10&11\\\hline
-L_j&3/5&5/9&1/2&3/7&5/12&2/5&3/8&5/14
-\end{array}
+       v+(g_j-1)\max(0,2u-v)\le g_j .
 \]
-For the explicit example we need only $L_4\ge3/5$, with the following
-short proof. The sets of blocks containing each point intersect pairwise.
-A singleton would force a block of mass one. If each block has mass
-less than $3/5$, the mean size of the sets is less than $12/5$.
-Hence more than $3/5$ of the mass is on two-element sets. These pairs
-either have a common index or form a triangle. The first case is
-impossible by the mass bound. In the second, every set meets all three
-edges and therefore contains at least two triangle indices, also
-impossible.
+If $i\ge3$, put $c=i/(i-1)$. Suppose every type on the first side
+costs at least $b\ge0$, and every type occurring on both sides costs
+at least $p\ge b$. Suppose also
+\begin{equation}\label{eq:charge}
+     3p-b\ge v,\qquad u-cb\ge p-b,\qquad u+p-(c-1)b\ge v .
+\end{equation}
+Then $v+(cg_j-2)b\le g_j$.
+\end{lemma}
+\begin{proof}
+For a singleton deduct $b=\max(0,2u-v)$ from each price on its list.
+Since $b\le u$, the residual prices are nonnegative. A cover on the
+other side with at most one deduction still costs at least $v-b$.
+If at least two deductions occur, it costs at least $2(u-b)\ge v-b$
+when $b>0$. With $b=0$ the claim is immediate. The total deduction
+in fractional cost is $b$, so $v-b\le g_j(1-b)$.
+
+For $i\ge3$, deduct $b$ on every nonempty first-side type except
+that a full type pays $cb$. Prices stay nonnegative by
+\eqref{eq:charge}. Since the deducted amount is at least $b/(i-1)$
+per first-side incidence, the fractional cost falls by at least $cb$.
+A cover of the second side still costs at least $v-2b$. Indeed, this
+is automatic if the total deduction on that cover is at most $2b$.
+Otherwise it contains either three types from the first side, worth
+at least $3(p-b)$ after deduction, or a full type and another type
+from the first side, worth at least $u-cb+p-b$. Both bounds suffice.
+Apply Lemma~\ref{lem:local} on the second side with the residual prices,
+obtaining $v-2b\le g_j(1-cb)$.
+\end{proof}
 
 \begin{lemma}\label{lem:four}
-In any template on $i$ and $4$ rows with $i\le3$ and cover prices $u,v$,
-the interpolation \eqref{eq:mix} is at most $4/3$ at $a=19/6$.
-For $i=1$ we also have $10u+47v\le78$.
+In any template on $i$ and $4$ rows with $i\le3$ and prices $u,v$,
+the interpolation \eqref{eq:mix} at $a=10/3$ is at most $4/3$.
 \end{lemma}
-
 \begin{proof}
-For $i=1$, $u\le1$ suffices for the second claim if $v\le68/47$.
-Otherwise Lemma~\ref{lem:pin} and the refinement above give mass at
-least $2-1/v$ on the four-row side, all at prices at least $5v/2-3$.
-At least $1-1/v$ of that mass lies outside the singleton list. Thus
-\[
-                  u\le1-(1-1/v)(5v/2-3).
-\]
-Substituting gives $10u+47v\le78$, since the resulting bound increases
-up to $v=3/2$ and equals $78$ there. This and $u\le1$ imply
-$5u+13v\le24$ by splitting at $v=10/7$, proving the interpolation.
-For $i=2$ use $u\le1,v\le3/2$ directly.
+Use exact masses. For $i=1$ we have $2u+v\le3$ by
+Lemma~\ref{lem:charge} and $v\le3/2$ (if $v\le1$ this is immediate).
+Thus $2u+7v\le12$. For $i=2$ use $u\le1$ and $v\le3/2$ directly.
 
-For $i=3$ we need $5u+v\le8$. Suppose otherwise. Put $e=4/3-u$,
-$s=v/2$, $p=2/3-2e$. Then $0\le e<1/30$ and $v>4/3+5e$.
-Let $T$ be the mass of types present on the first side, $f$ its full
-type mass and $B$ the cost of types outside that side. We have
-$2T+f\ge3$ and by \eqref{eq:threepin} all inside prices are at least
-$p$. Each outside type appearing on the other side costs at least
-$v-4/3$, by buying it and covering at most three remaining rows.
-
-Call a type cheap if its price is strictly below $s$. No two cheap
-types cover the second side. Let $c$ be the cheap mass inside, and
-let $O,O_c$ be the total and cheap masses outside, dropping types
-empty on both sides. Write $L=L_4$. Since each second-side row misses
-mass $T+O-1$,
-\[
- L(c+O_c)\le T+O-1,\qquad
- O-L O_c\le (1-L) B/(v-4/3).
-\]
-The second inequality charges cheap outside mass at price at least
-$v-4/3$ and other outside mass at least $s\ge(v-4/3)/(1-L)$.
-Counting full types at price at least $u$ gives
-\[
- 1\ge B+sT-(s-p)c+(u-s)f
- \ \ge\ \frac32s-\frac{s-p}{2L}
-       +B\left(1-\frac{(1-L)(s-p)}{L(v-4/3)}\right).
-\]
-Here $0\le s-(s-p)/L\le2(u-s)$, so the minimum under $2T+f\ge3$
-occurs at $T=3/2,f=0$. The coefficient of $B$ is positive since
-$(s-p)/(v-4/3)<1/2+2/5$. But the first two terms total
-$1+(v-4/3-5e)/3>1$, a contradiction.
+For $i=3$ we need $2u+v\le4$. Suppose otherwise. We have $u>5/4$
+and $v>4/3$. Put $p=2u-2$ as in \eqref{eq:threepin} and $b=3p-v$.
+Then $0<b\le p$ since $p>1/2$, $v\le3/2$ and $2p\le4/3$.
+For $c=3/2$ the conditions \eqref{eq:charge} hold, the last one
+reducing to $v\le2$. Hence $v+b/4\le3/2$, or $2u+v\le4$,
+a contradiction.
 \end{proof}
 
 \begin{theorem}\label{th:smaller}
-Let $k=11\,999\,880$, $n=37\,999\,620$ and $\ell=16\,147\,986$.
+Let $k=2\,700\,000$, $n=9\,000\,000$ and $\ell=3\,666\,666$.
 Every $k$-chromatic graph of order $n$ with independence number at
 most four has choice number at most $\ell$. Some complete $k$-partite
 graph of that order with independence number twelve has choice number
@@ -128,8 +111,8 @@ at least $\ell+1$.
 \end{theorem}
 
 \begin{proof}
-Here $n/k=19/6$. For the lower bound take $r=k/54=222\,220$ and
-$m=3$ in Proposition~\ref{prop:plane}. Then $p=2k+r-1=24\,221\,979$
+Here $n/k=10/3$. For the lower bound take $r=k/27=100\,000$ and
+$m=3$ in Proposition~\ref{prop:plane}. Then $p=2k+r-1=5\,499\,999$
 is divisible by nine, $3k+9r=n$ and $2p/3=\ell$.
 
 For the upper bound complete the graph across colour classes and suppose
@@ -142,13 +125,13 @@ therefore be bad, so one may copy one of its lists onto the complement.
 
 Use Lemma~\ref{lem:variable} with
 \[
- J=4,\quad\theta=4000,\quad q=\ell-19\theta=16\,071\,986,\quad
+ J=4,\quad\theta=1750,\quad q=\ell-19\theta=3\,633\,416,\quad
  \eps=1-\frac{4k}{3q}.
 \]
-Then $\theta\eps>35/2$ and $e^{35/2}>n$, the latter already by the
+Then $\theta\eps>16.05$ and $e^{16.05}>n$, the latter already by the
 first $31$ terms of the exponential series. The resulting numbers have
 mean greater than $4/3$. As in Section~\ref{sec:profile}, maximize the
-mean over distributions of mean size at most $19/6$. A single part of
+mean over distributions of mean size at most $10/3$. A single part of
 size at most three contributes at most $4/3$. A two-part optimum must
 mix $i\le3$ with $4$. Since $2^{i-1}+2^4-1\le19$, the two numbers
 are bounded by one template, contradicting Lemma~\ref{lem:four}.

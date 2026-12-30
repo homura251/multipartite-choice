@@ -1,6 +1,6 @@
 # Large parts can force larger choice numbers
 
-[Research manuscript (PDF)](output/pdf/large-parts.pdf) · [中文说明](README.zh-CN.md) · [LaTeX](paper/large-parts.tex) · [Verification guide](verification/README.md)
+[Research manuscript (PDF)](output/pdf/large-parts.pdf) · [中文说明](README.zh-CN.md) · [中文独立证明](PROOF.zh-CN.md) · [LaTeX](paper/large-parts.tex) · [Verification guide](verification/README.md)
 
 **Research status, 30 December 2026.** This is an AI-generated mathematical manuscript by Codex, released for independent review. It contains a proposed disproof of [Noel's Conjecture 5.8](https://arxiv.org/pdf/1309.0225#page=62), also stated as [Conjecture 1.6 by Noel, West, Wu and Zhu](https://arxiv.org/pdf/1308.6739#page=3). The general proof has not been peer reviewed or formally verified.
 
@@ -20,9 +20,9 @@ The conjecture predicts a maximizer with largest part **6**. The least possible 
 
 ## A smaller example with a separate proof
 
-Theorem 14 uses $k=11{,}999{,}880$ and $n=37{,}999{,}620$. Here $\lceil n/k\rceil=4$. Every graph under consideration with independence number at most four has choice number at most **16,147,986**. A complete multipartite graph with 222,220 parts of size twelve and all other parts of size three has choice number at least **16,147,987**.
+Theorem 15 uses $k=2{,}700{,}000$ and $n=9{,}000{,}000$. Here $\lceil n/k\rceil=4$. Every graph under consideration with independence number at most four has choice number at most **3,666,666**. A complete multipartite graph with 100,000 parts of size twelve and all other parts of size three has choice number at least **3,666,667**.
 
-The [nine-point certificate](verification/order3.json) describes the bad lists. Each point represents 2,691,331 colours and each row excludes three points. The upper bound uses [variable pool sizes in Section 8.4](paper/profile.tex) and [a four-row calculation in Section 9](paper/example.tex). This comparison alone contradicts the conjecture. It does not identify the exact maximum for this smaller example.
+The [nine-point certificate](verification/order3.json) describes the bad lists. Each point represents 611,111 colours and each row excludes three points. The upper bound uses [variable pool sizes in Section 8.4](paper/profile.tex) and [a price deduction in Section 9](paper/example.tex). A [standalone proof in Chinese](PROOF.zh-CN.md) includes the reduction and the full argument. This comparison alone contradicts the conjecture. It does not identify the exact maximum for this smaller example.
 
 ## Why the large part helps
 
@@ -53,13 +53,14 @@ Theorem 2 and Corollary 3 also give exact values just below $mk$. For $(m-10^{-2
 
 Write $F(n,k)$ for the maximum over $k$-chromatic graphs on $n$ vertices and let $\Phi(a)=\lim_{k\to\infty}F(\lfloor ak\rfloor,k)/k$. [Section 8](paper/profile.tex) gives a finite procedure for computing $\Phi$ on any fixed unit interval with integer endpoints. The procedure can be very large. It compares two part sizes at a time with a **shared** set of colour prices. The approximation to $F(n,k)$ has a bounded error on the lower side and an $O(\sqrt{k\log k})$ error on the upper side for bounded $n/k$.
 
-[Theorem 15](paper/first-interval.tex) evaluates the entire interval $3\le a\le4$.
+[Theorem 16](paper/first-interval.tex) gives the following formulas.
 
-$$
-\Phi(a)=\max\left\{\frac43+\frac{2(a-3)}{27},\ \frac12+\frac{a}{4}\right\}.
-$$
+| Ratio $a$ | First line | Second line | Where they meet |
+| --- | --- | --- | --- |
+| $3\le a\le4$ | $4/3+2(a-3)/27$ | $(a+2)/4$ | $66/19$ |
+| $4\le a\le5$ | $3/2+3(a-4)/64$ | $(a+3)/5$ | $228/49$ |
 
-The two lines meet at $a=66/19$. For every fixed $3<a<66/19$, restricting the independence number to at most 11 costs a linear amount in $k$.
+Take the larger of the two lines in each row to obtain $\Phi(a)$. For every fixed $3<a<66/19$, restricting the independence number to at most 11 costs a linear amount in $k$. For every fixed $4<a<228/49$ the same conclusion holds with a cap of 19.
 
 For equal part sizes, [Alon, Theorem 3.2](https://arxiv.org/pdf/2009.12692#page=10) established the existence of the limit of $\operatorname{ch}(K_{s*k})/k$. [Section 7](paper/limit.tex) identifies that limit with the maximum integrality gap of weighted set cover on $s$ elements and proves that it is a computable rational number.
 
